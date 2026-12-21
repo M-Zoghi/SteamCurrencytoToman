@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name               Steam Currency To Toman
-// @version            2.0.1
+// @version            2.0.2
 // @description        Converts Steam Store, Market & Wallet prices (all Steam currencies) to Toman using TF2 key pricing, with Iranian release dates & native Steam UI
 // @author             EmZi
 // @namespace          SteamCurrencyToToman
@@ -32,7 +32,9 @@
     // 1. CONSTANTS, ASSETS & CONFIGURATION
     // =========================================================================
 
-    const VERSION = '2.0.1';
+    const VERSION = '2.0.2';
+    const REPO_URL = 'https://github.com/M-Zoghi/SteamCurrencytoToman';
+    const AUTHOR_NAME = 'EmZi';
     const LOG_TAG = '%c[SteamCurrencyToToman] %c';
     const LOG_STYLES = ['color:#67c1f5; font-weight:bold;', ''];
     const DEFAULT_FEE_CONFIG = {
@@ -227,6 +229,7 @@
             lblShortEn: 'T (e.g. 3,100 T)',
             lblShortFa: 'تومان (e.g. 3,100 تومان)',
             close: 'Close',
+            byAuthor: 'by {author}',
             cartCardTitle: 'TF2 Key Checkout Estimate',
             cartTotal: 'Cart Total',
             keysNeeded: 'Keys to Buy',
@@ -379,6 +382,7 @@
             lblShortEn: 'T (مثلاً 3,100 T)',
             lblShortFa: 'تومان (مثلاً 3,100 تومان)',
             close: 'بستن',
+            byAuthor: 'ساخته شده توسط {author}',
             cartCardTitle: 'محاسبه‌گر کلید سبد خرید',
             cartTotal: 'جمع سبد خرید',
             keysNeeded: 'کلید مورد نیاز',
@@ -3053,6 +3057,16 @@
                 padding: 2px 6px;
                 border-radius: 2px;
             }
+            .sctt-modal-author {
+                font-size: 11px;
+                color: #8f98a0;
+                text-decoration: none !important;
+                transition: color 0.15s ease;
+            }
+            .sctt-modal-author:hover {
+                color: #67c1f5;
+                text-decoration: underline !important;
+            }
             .sctt-modal-close {
                 display: inline-flex;
                 align-items: center;
@@ -4117,7 +4131,14 @@
             const ver = document.createElement('span');
             ver.className = 'sctt-modal-version';
             ver.textContent = `v${VERSION}`;
-            titleWrap.append(title, ver);
+            const authorLink = document.createElement('a');
+            authorLink.className = 'sctt-modal-author';
+            authorLink.href = REPO_URL;
+            authorLink.target = '_blank';
+            authorLink.rel = 'noopener';
+            authorLink.title = REPO_URL;
+            authorLink.textContent = t('byAuthor', s, { author: AUTHOR_NAME });
+            titleWrap.append(title, ver, authorLink);
 
             const closeBtn = document.createElement('button');
             closeBtn.type = 'button';
