@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name               Steam Currency To Toman
-// @version            2.0.2
+// @version            2.0.3
 // @description        Converts Steam Store, Market & Wallet prices (all Steam currencies) to Toman using TF2 key pricing, with Iranian release dates & native Steam UI
 // @author             EmZi
 // @namespace          SteamCurrencyToToman
@@ -32,7 +32,7 @@
     // 1. CONSTANTS, ASSETS & CONFIGURATION
     // =========================================================================
 
-    const VERSION = '2.0.2';
+    const VERSION = '2.0.3';
     const REPO_URL = 'https://github.com/M-Zoghi/SteamCurrencytoToman';
     const AUTHOR_NAME = 'EmZi';
     const LOG_TAG = '%c[SteamCurrencyToToman] %c';
@@ -5402,30 +5402,56 @@
 
         function injectBuyButton() {
             const s = getSettings();
-            const existing = document.querySelector('#ignoreBtn .buytf2btn');
+            const existingKey = document.querySelector('#ignoreBtn .buytf2btn');
+            const existingTkt = document.querySelector('#ignoreBtn .buytf2ticketbtn');
             if (!s.showBuyKeyButton) {
-                if (existing) existing.remove();
+                if (existingKey) existingKey.remove();
+                if (existingTkt) existingTkt.remove();
                 return;
             }
             const btnContainer = document.getElementById('ignoreBtn');
-            if (!btnContainer || existing) return;
+            if (!btnContainer) return;
 
-            const buyLink = document.createElement('a');
-            buyLink.className = 'btnv6_blue_hoverfade btn_medium buytf2btn sctt-own';
-            buyLink.target = '_blank';
-            buyLink.rel = 'noopener';
-            buyLink.href = PROVIDERS.dr.url;
-            buyLink.style.marginLeft = '5px';
+            if (!existingKey) {
+                const buyLink = document.createElement('a');
+                buyLink.className = 'btnv6_blue_hoverfade btn_medium buytf2btn sctt-own';
+                buyLink.target = '_blank';
+                buyLink.rel = 'noopener';
+                buyLink.href = PROVIDERS.dr.url;
+                buyLink.style.marginLeft = '5px';
 
-            const outerSpan = document.createElement('span');
-            outerSpan.dataset.tooltipText = t('buyKeys', s);
-            const innerSpan = document.createElement('span');
-            innerSpan.dataset.scttRole = 'buy-btn-text';
-            innerSpan.textContent = t('buyKeys', s);
-            outerSpan.appendChild(innerSpan);
-            buyLink.appendChild(outerSpan);
+                const outerSpan = document.createElement('span');
+                outerSpan.dataset.tooltipText = t('buyKeys', s);
+                const innerSpan = document.createElement('span');
+                innerSpan.dataset.scttRole = 'buy-btn-text';
+                innerSpan.textContent = t('buyKeys', s);
+                outerSpan.appendChild(innerSpan);
+                buyLink.appendChild(outerSpan);
 
-            btnContainer.append(buyLink, btnContainer.firstChild);
+                btnContainer.append(buyLink, btnContainer.firstChild);
+            }
+
+            if (!existingTkt) {
+                const tktLink = document.createElement('a');
+                tktLink.className = 'btnv6_blue_hoverfade btn_medium buytf2ticketbtn sctt-own';
+                tktLink.target = '_blank';
+                tktLink.rel = 'noopener';
+                tktLink.href = TICKET_PROVIDERS.fk.url;
+                tktLink.style.marginLeft = '5px';
+                if (!s.useTf2Tickets || s.pricingMode !== 'tf2') tktLink.style.display = 'none';
+
+                const outerSpan = document.createElement('span');
+                outerSpan.dataset.tooltipText = t('buyTickets', s);
+                const innerSpan = document.createElement('span');
+                innerSpan.dataset.scttRole = 'buy-ticket-btn-text';
+                innerSpan.textContent = t('buyTickets', s);
+                outerSpan.appendChild(innerSpan);
+                tktLink.appendChild(outerSpan);
+
+                const anchor = document.querySelector('#ignoreBtn .buytf2btn');
+                if (anchor) anchor.insertAdjacentElement('afterend', tktLink);
+                else btnContainer.appendChild(tktLink);
+            }
         }
 
         function injectAccountMenus() {
@@ -5825,28 +5851,31 @@
                 }
             }
 
-            // Buy button URL & tooltip (stock-aware / gift-card-aware / ticket-aware!)
-            const buyTicketOnly = Boolean(!isGcMode && showTickets && gameReqKeys === 0 && gameReqTickets > 0 && activeBestTicket?.url);
-            const buyTarget = buyTicketOnly ? activeBestTicket : activeBest;
-            if (buyTarget?.url) {
-                document.querySelectorAll('.buytf2btn').forEach(btn => {
-                    btn.href = buyTarget.url;
-                    const txtEl = btn.querySelector('[data-sctt-role="buy-btn-text"]');
-                    if (txtEl) {
-                        txtEl.textContent = isGcMode
-                            ? t('buyGiftCard', s)
-                            : (buyTicketOnly ? t('buyTickets', s) : t('buyKeys', s));
-                    }
-                    const tipSpan = btn.querySelector('[data-tooltip-text]');
-                    if (tipSpan) {
-                        tipSpan.dataset.tooltipText = isGcMode
-                            ? t('buyGiftCardFrom', s, { provider: buyTarget.name })
-                            : (buyTicketOnly
-                                ? t('buyTicketsTooltip', s, { provider: buyTarget.name })
-                                : t('buyKeysTooltip', s, { provider: buyTarget.name }));
-                    }
-                });
-            }
+            // Buy Key / Gift Card button (always points to best key or gift card shop)
+            document.querySelectorAll('.buytf2btn').forEach(btn => {
+                if (activeBest?.url) btn.href = activeBest.url;
+                const txtEl = btn.querySelector('[data-sctt-role="buy-btn-text"]');
+                if (txtEl) txtEl.textContent = isGcMode ? t('buyGiftCard', s) : t('buyKeys', s);
+                const tipSpan = btn.querySelector('[data-tooltip-text]');
+                if (tipSpan && activeBest) {
+                    tipSpan.dataset.tooltipText = isGcMode
+                        ? t('buyGiftCardFrom', s, { provider: activeBest.name })
+                        : t('buyKeysTooltip', s, { provider: activeBest.name });
+                }
+            });
+
+            // Buy Ticket button (shown alongside Buy Key whenever TF2 Tickets are enabled)
+            document.querySelectorAll('.buytf2ticketbtn').forEach(btn => {
+                btn.style.display = showTickets ? '' : 'none';
+                if (!showTickets) return;
+                if (activeBestTicket?.url) btn.href = activeBestTicket.url;
+                const txtEl = btn.querySelector('[data-sctt-role="buy-ticket-btn-text"]');
+                if (txtEl) txtEl.textContent = t('buyTickets', s);
+                const tipSpan = btn.querySelector('[data-tooltip-text]');
+                if (tipSpan && activeBestTicket) {
+                    tipSpan.dataset.tooltipText = t('buyTicketsTooltip', s, { provider: activeBestTicket.name });
+                }
+            });
 
             // Last updated timestamp (live-formatted for active language & digits)
             if (st.lastUpdatedTs || st.lastUpdated) {
