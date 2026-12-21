@@ -13,6 +13,8 @@
 // @grant              GM_deleteValue
 // @grant              GM_registerMenuCommand
 // @grant              unsafeWindow
+// @homepageURL        https://github.com/M-Zoghi/SteamCurrencytoToman
+// @supportURL         https://github.com/M-Zoghi/SteamCurrencytoToman/issues
 // @updateURL          https://raw.githubusercontent.com/M-Zoghi/SteamCurrencytoToman/main/SteamCurrencyToToman.user.js
 // @downloadURL        https://raw.githubusercontent.com/M-Zoghi/SteamCurrencytoToman/main/SteamCurrencyToToman.user.js
 // @connect            fastkeys.ir
@@ -2679,11 +2681,12 @@
             /* --- Shared Icons & Inline Elements --- */
             .sctt-ico16 {
                 display: inline-block;
-                width: 15px;
-                height: 15px;
+                width: 16px;
+                height: 16px;
                 vertical-align: -2px;
                 border-radius: 2px;
                 flex-shrink: 0;
+                image-rendering: -webkit-optimize-contrast;
             }
             .sctt-svg-ico {
                 display: inline-block;
