@@ -15,20 +15,21 @@
     [<img src="https://img.shields.io/badge/Install-Steam%20Upcoming%20Iranian%20Date%20%F0%9F%93%85-3E5C76?style=for-the-badge&logo=tampermonkey">](https://github.com/M-Zoghi/SteamCurrencytoToman/raw/main/Steam%20Upcoming%20Iranian%20Date.user.js)
 
 ## Features
-- Converts UAH₴ / EUR€ / USD$ [CIS, SA, LATAM & MENA] regions to Toman using TF2 key pricing.
-- Converts UAH₴ prices on the Steam Community Market to Toman, also based on TF2 key pricing.
-- Hover over converted prices to view the original amount in a tooltip.
-- If you're in UAH₴ region, the tooltip calculates prices based on your current wallet balance.
-- Prices are cached in the browser for faster navigation and to reduce load on price sources.
-- The script automatically fetches updated prices if the data is older than 30 minutes.
-- Key price info is added to the user menu (top-right notification area).
-- Price widget is added on game pages to display price information.
-- Buy Keys button is added to game pages for quick access.
+- **All 46 Steam Currencies Supported**: Automatically detects and converts prices across every Steam Store & Community Market currency (`UAH`, `USD` + CIS/SA/LATAM/MENA, `EUR`, `GBP`, `RUB`, `PLN`, `BRL`, `JPY`, `CNY`, `INR`, `KRW`, `CAD`, `AUD`, `KZT`, `SAR`, `AED`, `VND`, `IDR`, and more) with a clickable **Quick Currency Switcher** right on the widget & cart card.
+- **Exact Valve Live Fee Engine**: Uses Steam's real 2-tier fee formula (reading live `g_rgWalletInfo` fee parameters when available) instead of a rough hardcoded 13% cut — accurately handling minimum 1-cent fees on cheap CS2 items and showing **"You Receive"** seller payouts in CS2 Market tooltips and the Sell Item dialog.
+- **Redesigned CS2 Market & Full Steam Store Coverage**: Covers CS2 Market search grid/list cards, Wear/StatTrak™ tabs, Buy/Sell order tables, individual seller listings, live Recharts graph tooltips & axis labels, Min/Max price filter Toman previews, Store React hubs, bundles, DLCs, Search price slider, Wishlist, Personal Calendar, and Inventory.
+- **Native Steam UI & Order Calculators**:
+  - **Game Page Sidebar Widget**: Live TF2 Key (`🔑`) & Tour of Duty Ticket (`🎟️`) rates from Fast Keys, Iranian Steam & Dragon Steam (or Live Gift Cards & Direct Top-Up), stock badges, **"For This Game"** optimal Key + Ticket combo & wallet leftover breakdown, and **Stock-Aware** provider warnings.
+  - **Shopping Cart Calculator (`/cart`)**: Native checkout summary card showing Cart Total in Toman, wallet deduction, optimal keys/tickets needed, leftover credit, and direct `Buy 🔑` / `Buy 🎟️` links to the cheapest fulfilling shops.
+  - **Clean Account Dropdown & `Buy` Button**: Keeps Steam's top-right account menu minimal with a single `⚙ Currency Settings` entry (optional toggle to also show live prices in the menu).
+- **3-Tab Settings, Live Prices & 3-Way Calculator Modal (`⚙` / `📊` / `🧮`)**: Override currency, switch between **TF2 Keys (+ Tickets)**, **Live Gift Cards & Direct Top-Up**, and **Direct Exchange Rate** mode, view all live shop & market rates in one place, skip out-of-stock shops, customize Toman format (`T` / `تومان`), **Persian UI (`فارسی` RTL with Vazirmatn font) & Persian digits (`۰-۹`)**, rounding mode, cache TTL, and toggle individual features — with **instant live in-place re-conversion (zero page reload)**.
+- **Built-in Iranian (Jalali) Release Dates**: Automatically adds Persian calendar dates to upcoming games and Steam Personal Calendar (toggleable in Settings; also available standalone below).
+- **Cross-Origin Caching**: Uses `GM_getValue`/`GM_setValue` to share cached provider & per-currency market prices across both `store.steampowered.com` and `steamcommunity.com`.
 
 ![](https://github.com/M-Zoghi/SteamCurrencytoToman/blob/main/Images/InfoMarket.png?raw=true)
 
-## Steam Upcoming Iranian Date
-- Adds Iranian Date to Upcoming games on Steam store and Personal Calendar page
+## Steam Upcoming Iranian Date (Standalone)
+- Now included directly inside **Steam Currency To Toman v2.0+**, or installable standalone for users who only want Persian release dates on upcoming games and Personal Calendar.
 
 ![](https://github.com/M-Zoghi/SteamCurrencytoToman/blob/main/Images/UpcomingIranianDate.png?raw=true)
 
