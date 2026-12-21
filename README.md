@@ -8,11 +8,9 @@
 
 2. Enable "Developer Mode" in your browser settings. See here for steps: https://www.tampermonkey.net/faq.php#Q209
 
-3. Install Scripts
-   
-    [<img src="https://img.shields.io/badge/Install-Steam%20Currency%20to%20Toman%20%F0%9F%94%91-55682D?style=for-the-badge&logo=tampermonkey">](https://github.com/M-Zoghi/SteamCurrencytoToman/raw/main/SteamCurrencyToToman.user.js)
+3. Install Script
 
-    [<img src="https://img.shields.io/badge/Install-Steam%20Upcoming%20Iranian%20Date%20%F0%9F%93%85-3E5C76?style=for-the-badge&logo=tampermonkey">](https://github.com/M-Zoghi/SteamCurrencytoToman/raw/main/Steam%20Upcoming%20Iranian%20Date.user.js)
+    [<img src="https://img.shields.io/badge/Install-Steam%20Currency%20to%20Toman%20%F0%9F%94%91-55682D?style=for-the-badge&logo=tampermonkey">](https://github.com/M-Zoghi/SteamCurrencytoToman/raw/main/SteamCurrencyToToman.user.js)
 
 ## Features
 - **All 46 Steam Currencies Supported**: Automatically detects and converts prices across every Steam Store & Community Market currency (`UAH`, `USD` + CIS/SA/LATAM/MENA, `EUR`, `GBP`, `RUB`, `PLN`, `BRL`, `JPY`, `CNY`, `INR`, `KRW`, `CAD`, `AUD`, `KZT`, `SAR`, `AED`, `VND`, `IDR`, and more) with a clickable **Quick Currency Switcher** right on the widget & cart card.
@@ -23,13 +21,10 @@
   - **Shopping Cart Calculator (`/cart`)**: Native checkout summary card showing Cart Total in Toman, wallet deduction, optimal keys/tickets needed, leftover credit, and direct `Buy 🔑` / `Buy 🎟️` links to the cheapest fulfilling shops.
   - **Clean Account Dropdown & `Buy` Button**: Keeps Steam's top-right account menu minimal with a single `⚙ Currency Settings` entry (optional toggle to also show live prices in the menu).
 - **3-Tab Settings, Live Prices & 3-Way Calculator Modal (`⚙` / `📊` / `🧮`)**: Override currency, switch between **TF2 Keys (+ Tickets)**, **Live Gift Cards & Direct Top-Up**, and **Direct Exchange Rate** mode, view all live shop & market rates in one place, skip out-of-stock shops, customize Toman format (`T` / `تومان`), **Persian UI (`فارسی` RTL with Vazirmatn font) & Persian digits (`۰-۹`)**, rounding mode, cache TTL, and toggle individual features — with **instant live in-place re-conversion (zero page reload)**.
-- **Built-in Iranian (Jalali) Release Dates**: Automatically adds Persian calendar dates to upcoming games and Steam Personal Calendar (toggleable in Settings; also available standalone below).
+- **Built-in Iranian (Jalali) Release Dates**: Automatically adds Persian calendar dates to upcoming games and Steam Personal Calendar (toggleable in Settings).
 - **Cross-Origin Caching**: Uses `GM_getValue`/`GM_setValue` to share cached provider & per-currency market prices across both `store.steampowered.com` and `steamcommunity.com`.
 
 ![](https://github.com/M-Zoghi/SteamCurrencytoToman/blob/main/Images/InfoMarket.png?raw=true)
-
-## Steam Upcoming Iranian Date (Standalone)
-- Now included directly inside **Steam Currency To Toman v2.0+**, or installable standalone for users who only want Persian release dates on upcoming games and Personal Calendar.
 
 ![](https://github.com/M-Zoghi/SteamCurrencytoToman/blob/main/Images/UpcomingIranianDate.png?raw=true)
 
