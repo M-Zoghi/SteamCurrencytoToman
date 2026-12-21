@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name               Steam Currency To Toman
-// @version            2.0.0
+// @version            2.0.1
 // @description        Converts Steam Store, Market & Wallet prices (all Steam currencies) to Toman using TF2 key pricing, with Iranian release dates & native Steam UI
 // @author             EmZi
 // @namespace          SteamCurrencyToToman
@@ -32,7 +32,7 @@
     // 1. CONSTANTS, ASSETS & CONFIGURATION
     // =========================================================================
 
-    const VERSION = '2.0.0';
+    const VERSION = '2.0.1';
     const LOG_TAG = '%c[SteamCurrencyToToman] %c';
     const LOG_STYLES = ['color:#67c1f5; font-weight:bold;', ''];
     const DEFAULT_FEE_CONFIG = {
