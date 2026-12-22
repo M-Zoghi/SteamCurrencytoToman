@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name               Steam Currency To Toman
-// @version            2.0.4
+// @version            2.0.5
 // @description        Converts Steam Store, Market & Wallet prices (all Steam currencies) to Toman using TF2 key pricing, with Iranian release dates & native Steam UI
 // @author             EmZi
 // @namespace          SteamCurrencyToToman
@@ -32,7 +32,7 @@
     // 1. CONSTANTS, ASSETS & CONFIGURATION
     // =========================================================================
 
-    const VERSION = '2.0.4';
+    const VERSION = '2.0.5';
     const REPO_URL = 'https://github.com/M-Zoghi/SteamCurrencytoToman';
     const AUTHOR_NAME = 'EmZi';
     const LOG_TAG = '%c[SteamCurrencyToToman] %c';
@@ -2141,6 +2141,7 @@
                     method,
                     url,
                     timeout,
+                    nocache: true,
                     onload(res) {
                         if (res.status >= 200 && res.status < 400 && typeof res.responseText === 'string') {
                             resolve(res.responseText);
@@ -7109,9 +7110,15 @@
             if (forceFetch) {
                 cache.clearAll(state.currency.code);
                 state.foreignMarkets = Object.create(null);
+                state.providers = {};
+                state.market = null;
                 state.giftCards = {};
                 state.ticketProviders = {};
                 state.ticketMarket = null;
+                state.bestProvider = null;
+                state.bestTicketProvider = null;
+                state.bestGiftCard = null;
+                uiController.syncAll();
             }
 
             const ttl = settings.cacheTtlMinutes;
