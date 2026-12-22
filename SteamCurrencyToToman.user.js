@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name               Steam Currency To Toman
-// @version            2.0.3
+// @version            2.0.4
 // @description        Converts Steam Store, Market & Wallet prices (all Steam currencies) to Toman using TF2 key pricing, with Iranian release dates & native Steam UI
 // @author             EmZi
 // @namespace          SteamCurrencyToToman
@@ -32,7 +32,7 @@
     // 1. CONSTANTS, ASSETS & CONFIGURATION
     // =========================================================================
 
-    const VERSION = '2.0.3';
+    const VERSION = '2.0.4';
     const REPO_URL = 'https://github.com/M-Zoghi/SteamCurrencytoToman';
     const AUTHOR_NAME = 'EmZi';
     const LOG_TAG = '%c[SteamCurrencyToToman] %c';
@@ -2134,7 +2134,7 @@
         };
     }
 
-    function httpRequest({ url, method = 'GET', timeout = 6000, retries = 2, retryDelay = 900 }) {
+    function httpRequest({ url, method = 'GET', timeout = 4500, retries = 1, retryDelay = 450 }) {
         return new Promise((resolve, reject) => {
             const attempt = (n) => {
                 GM_xmlhttpRequest({
@@ -2172,21 +2172,21 @@
 
         try {
             if (id === 'fk') {
-                const html = await httpRequest({ url: PROVIDERS.fk.url, timeout: 4500, retries: 2 });
+                const html = await httpRequest({ url: PROVIDERS.fk.url, timeout: 4500, retries: 1 });
                 const parsed = parseFastKeysHtml(html);
                 logger.info(`Fast Keys: ${parsed.displayPrice} T (${parsed.stock} in stock)`);
                 return parsed;
             }
             if (id === 'ir') {
-                const html = await httpRequest({ url: PROVIDERS.ir.url, timeout: 4500, retries: 2 });
+                const html = await httpRequest({ url: PROVIDERS.ir.url, timeout: 4500, retries: 1 });
                 const parsed = parseIranianSteamHtml(html);
                 logger.info(`Iranian Steam: ${parsed.displayPrice} T (${parsed.stock} in stock)`);
                 return parsed;
             }
             if (id === 'dr') {
                 const [priceRes, stockRes] = await Promise.allSettled([
-                    httpRequest({ url: PROVIDERS.dr.priceApi, timeout: 10000, retries: 2 }),
-                    httpRequest({ url: PROVIDERS.dr.stockApi, timeout: 10000, retries: 1 }),
+                    httpRequest({ url: PROVIDERS.dr.priceApi, timeout: 5500, retries: 1 }),
+                    httpRequest({ url: PROVIDERS.dr.stockApi, timeout: 5500, retries: 1 }),
                 ]);
                 if (priceRes.status !== 'fulfilled') throw priceRes.reason;
                 const stockText = stockRes.status === 'fulfilled' ? stockRes.value : null;
@@ -2408,19 +2408,23 @@
         };
     }
 
-    async function fetchGiftCardProvider(id, currency, logger, extra = {}) {
+    async function fetchGiftCardProvider(id, currency, logger, extraPromise = null) {
         const url = getGiftCardUrl(id, currency.code);
         const displayName = id === 'fk_topup' ? 'Fast Keys Top-Up' : PROVIDERS[id].name;
         if (!url) {
             return { id, name: displayName, url: null, currencyCode: currency.code, ok: false, unsupported: true, ratePerUnit: 0, displayRate: '', cardCount: 0, cards: [] };
         }
         try {
-            const html = await httpRequest({ url, timeout: 8000, retries: 2 });
             if (id === 'fk_topup') {
+                const [html, extra] = await Promise.all([
+                    httpRequest({ url, timeout: 5500, retries: 1 }),
+                    extraPromise || Promise.resolve({}),
+                ]);
                 const parsed = parseFastKeysTopupHtml(html, currency, extra);
                 logger.info(`Fast Keys Direct Top-Up (${currency.code}): ${parsed.displayRate} T/unit (${parsed.feePercent}% fee)`);
                 return parsed;
             }
+            const html = await httpRequest({ url, timeout: 5500, retries: 1 });
             const parsed = id === 'fk'
                 ? parseFastKeysGiftCardsHtml(html, currency)
                 : parseDragonSteamGiftCardsHtml(html, currency);
@@ -2441,15 +2445,15 @@
 
         try {
             if (id === 'fk') {
-                const html = await httpRequest({ url: TICKET_PROVIDERS.fk.url, timeout: 4500, retries: 2 });
+                const html = await httpRequest({ url: TICKET_PROVIDERS.fk.url, timeout: 4500, retries: 1 });
                 const parsed = parseFastKeysTicketHtml(html);
                 logger.info(`Fast Keys Ticket: ${parsed.displayPrice} T (${parsed.stock} in stock)`);
                 return parsed;
             }
             if (id === 'dr') {
                 const [priceRes, stockRes] = await Promise.allSettled([
-                    httpRequest({ url: PROVIDERS.dr.priceApi, timeout: 10000, retries: 2 }),
-                    httpRequest({ url: PROVIDERS.dr.stockApi, timeout: 10000, retries: 1 }),
+                    httpRequest({ url: PROVIDERS.dr.priceApi, timeout: 5500, retries: 1 }),
+                    httpRequest({ url: PROVIDERS.dr.stockApi, timeout: 5500, retries: 1 }),
                 ]);
                 if (priceRes.status !== 'fulfilled') throw priceRes.reason;
                 const stockText = stockRes.status === 'fulfilled' ? stockRes.value : null;
@@ -2467,7 +2471,7 @@
     async function fetchSteamMarketKeyPrice(currency, logger, feeConfig = null) {
         const url = `${MARKET_OVERVIEW_BASE}${currency.id}`;
         try {
-            const text = await httpRequest({ url, timeout: 7000, retries: 2 });
+            const text = await httpRequest({ url, timeout: 5000, retries: 1 });
             const parsed = parseMarketOverviewResponse(text, currency, feeConfig || getLiveSteamFeeConfig());
             logger.info(`Steam Market (${currency.code}): ${parsed.displayPair}`);
             return parsed;
@@ -2480,7 +2484,7 @@
     async function fetchSteamMarketTicketPrice(currency, logger, feeConfig = null) {
         const url = `${MARKET_TICKET_OVERVIEW_BASE}${currency.id}`;
         try {
-            const text = await httpRequest({ url, timeout: 7000, retries: 2 });
+            const text = await httpRequest({ url, timeout: 5000, retries: 1 });
             const parsed = parseMarketOverviewResponse(text, currency, feeConfig || getLiveSteamFeeConfig());
             logger.info(`Steam Market Ticket (${currency.code}): ${parsed.displayPair}`);
             return parsed;
@@ -7172,6 +7176,18 @@
             const bumpProgress = () => {
                 doneTasks += 1;
                 loadingBar.setProgress(doneTasks / Math.max(1, totalTasks));
+                state.bestProvider = selectBestProvider(state.providers, settings);
+                state.bestTicketProvider = selectBestTicketProvider(state.ticketProviders, settings);
+                state.bestGiftCard = selectBestGiftCardProvider(state.giftCards, settings);
+
+                const readyForEarlyRender = isGcMode
+                    ? Boolean(state.bestGiftCard?.ok)
+                    : Boolean(state.market?.ok && state.bestProvider?.priceThousands > 0);
+                if (readyForEarlyRender) {
+                    state.renderRevision += 1;
+                    uiController.injectAll();
+                    converter.runAll(route);
+                }
                 uiController.syncAll();
             };
 
@@ -7233,16 +7249,13 @@
                 for (const id of enabledGcIds) {
                     tasks.push(
                         (async () => {
-                            let extra = {};
-                            if (id === 'fk_topup' && state.currency.code !== 'USD' && FASTKEYS_TOPUP_CURRENCIES.has(state.currency.code)) {
-                                // Pass cached/live Steam Market USD & local rates as resilient fallback for UAH/RUB/KZT
-                                const [usdMkt, localMkt] = await Promise.all([
+                            const extraPromise = (id === 'fk_topup' && state.currency.code !== 'USD' && FASTKEYS_TOPUP_CURRENCIES.has(state.currency.code))
+                                ? Promise.all([
                                     getMarketForCurrency(CURRENCY_BY_CODE.USD),
                                     getMarketForCurrency(state.currency),
-                                ]);
-                                extra = { usdMarket: usdMkt, localMarket: localMkt };
-                            }
-                            const res = await fetchGiftCardProvider(id, state.currency, logger, extra);
+                                ]).then(([usdMarket, localMarket]) => ({ usdMarket, localMarket }))
+                                : null;
+                            const res = await fetchGiftCardProvider(id, state.currency, logger, extraPromise);
                             state.giftCards[id] = res;
                             bumpProgress();
                         })()
