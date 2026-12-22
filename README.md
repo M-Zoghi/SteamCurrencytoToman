@@ -6,7 +6,10 @@
     [<img src="https://img.shields.io/badge/Edge-2A6FB9?style=flat-square&logo=microsoftedge&logoColor=white" align="center">](https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd)
     [<img src="https://img.shields.io/badge/Opera-fa1e4e?style=flat-square&logo=opera&logoColor=white" align="center">](https://addons.opera.com/en/extensions/details/tampermonkey-beta/)
 
-2. Enable "Developer Mode" in your browser settings. See here for steps: https://www.tampermonkey.net/faq.php#Q209
+2. **Allow User Scripts (Chrome / Edge / Opera / Brave)** *(Firefox users can skip this step)*:
+   - Open your browser's Extensions page (`chrome://extensions`, `edge://extensions`, or `opera://extensions`).
+   - Open **Details** for **Tampermonkey** and turn on **Allow User Scripts** *(on older Chromium versions, turn on **Developer Mode** in the top-right corner instead)*.
+   - Reference: [Tampermonkey FAQ #Q209](https://www.tampermonkey.net/faq.php#Q209)
 
 3. Install Script
 
@@ -27,4 +30,7 @@
 ![](https://github.com/M-Zoghi/SteamCurrencytoToman/blob/main/Images/InfoMarket.png?raw=true)
 
 ![](https://github.com/M-Zoghi/SteamCurrencytoToman/blob/main/Images/UpcomingIranianDate.png?raw=true)
+
+## Author
+Created by **[EmZi](https://github.com/M-Zoghi)** — [GitHub Repository](https://github.com/M-Zoghi/SteamCurrencytoToman) · Licensed under the MIT License.
 
